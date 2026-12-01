@@ -395,6 +395,8 @@ svg { overflow: visible; }
 .pill small { font-size: .75em; color: var(--muted); }
 .sheet .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: clamp(16px, 3vmin, 28px); }
 .banks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.bgt { font-size: 15px; color: var(--muted); margin: 2px 0 10px; }
+.banks + .bgt { margin-top: 24px; }
 .bank { text-align: left; display: flex; flex-direction: column; gap: .3em; padding: 14px 16px; background: #fff; border: 3px solid var(--ink); border-radius: var(--r-hand-s); box-shadow: 0 4px 0 var(--ink); }
 .bank.on { background: var(--sun-l); }
 .bank b { font-weight: 400; font-size: clamp(19px, 2.6vmin, 26px); }
@@ -692,8 +694,100 @@ svg { overflow: visible; }
 <script>
 /* ===== 内置词库：音节用 - 分隔 | 词性 | 中文 ===== */
 var BANKS = [
+  /* ===== 外研社《新启航》小学英语（四川版 · 一年级起点）=====
+     内容依据教材配套单词表整理，按年级分册。
+     三～六年级该教材尚未出版，等正式发行后再补。 */
   {
-    id: 'winter', name: '冰雪冬日', desc: '冬天、冰雪与极地动物', lines: [
+    id: 'xx1a', name: '一年级上册', group: 'qihang', grade: '小学一年级', desc: '外研新启航 · Unit 1–5', lines: [
+      'hello|int.|你好', 'nice|adj.|美好的；令人愉快的', 'to|prep.|到；向（后接动词）', 'meet|v.|认识；遇见',
+      'you|pron.|你；你们', 'hi|int.|嗨；你好', 'let\'s|phr.|让我们', 'play|v.|玩；玩耍',
+      'OK|int.|好；行', 'be|v.|是；成为', 'friend|n.|朋友', 'I|pron.|我',
+      'my|pron.|我的', 'name|n.|名字', 'one|num.|一', 'little|adj.|小的',
+      'two|num.|二', 'three|num.|三', 'bird|n.|鸟', 'four|num.|四',
+      'five|num.|五', 'six|num.|六', 'in|prep.|在……里', 'a|art.|一（个）',
+      'an|art.|一（个，元音前用）', 'line|n.|排；行', 'the|art.|这；那（特指）', 'sky|n.|天空',
+      'take|v.|拍（照）', 'photo|n.|照片', 'together|adv.|一起', 'red|adj.|红色的',
+      'like|v.|喜欢', 'blue|adj.|蓝色的', 'yellow|adj.|黄色的', 'green|adj.|绿色的',
+      'orange|adj.|橙色的', 'colourful|adj.|色彩丰富的', 'picture|n.|图画', 'what|pron.|什么',
+      'colour|n.|颜色', 'it|pron.|它', 'look|v.|看；瞧', 'hooray|int.|好哇',
+      'pencil|n.|铅笔', 'ruler|n.|尺子', 'all|adj.|全部的', 'schoolbag|n.|书包',
+      'eraser|n.|橡皮', 'book|n.|书', 'share|v.|分享；共用', 'oh|int.|哦',
+      'pencil case|n.|笔袋；铅笔盒', 'and|conj.|和', 'English|n.|英语', 'don\'t|phr.|不；不要',
+      'worry|v.|担心', 'here|adv.|在这里', 'thank|v.|谢谢', 'good morning|phr.|早上好',
+      'teacher|n.|老师', 'this|pron.|这（个）', 'our|pron.|我们的', 'classroom|n.|教室',
+      'blackboard|n.|黑板', 'desk|n.|书桌', 'chair|n.|椅子', 'clean|v.|打扫；弄干净',
+      'over|adj.|结束的', 'floor|n.|地板', 'window|n.|窗户', 'door|n.|门'
+    ]
+  },
+  {
+    id: 'xx1b', name: '一年级下册', group: 'qihang', grade: '小学一年级', desc: '外研新启航 · Unit 1–5', lines: [
+      'happy|adj.|高兴的', 'today|n.|今天', 'clap|v.|拍手', 'hand|n.|手',
+      'that|pron.|那；那个', 'again|adv.|再一次', 'dear|adj.|亲爱的', 'please|int.|请',
+      'follow|v.|跟着；跟随', 'me|pron.|我（宾格）', 'walk|v.|走；散步', 'away|adv.|离开',
+      'no|adv.|不；没有', 'mum|n.|妈妈', 'hungry|adj.|饥饿的', 'he|pron.|他',
+      'tired|adj.|疲倦的', 'too|adv.|也', 'sad|adj.|难过的', 'scared|adj.|害怕的',
+      'so|adv.|如此；这么', 'sorry|int.|对不起', 'dad|n.|爸爸', 'brother|n.|哥哥；弟弟',
+      'sister|n.|姐姐；妹妹', 'grandpa|n.|爷爷；外公', 'grandma|n.|奶奶；外婆', 'love|v.|爱；喜爱',
+      'we|pron.|我们', 'each|pron.|每个', 'each other|phr.|相互；彼此', 'birthday|n.|生日',
+      'for|prep.|给；为了', 'baby|n.|婴儿', 'family|n.|家庭', 'dog|n.|狗',
+      'woof|int.|汪（狗叫声）', 'cat|n.|猫', 'meow|int.|喵（猫叫声）', 'fish|n.|鱼',
+      'rabbit|n.|兔子', 'pet|n.|宠物', 'have|v.|有；拥有', 'seven|num.|七',
+      'eight|num.|八', 'nine|num.|九', 'ten|num.|十', 'eleven|num.|十一',
+      'twelve|num.|十二', 'count|v.|数数', 'at|prep.|在（某处）', 'farm|n.|农场',
+      'welcome|v.|欢迎', 'great|adj.|极好的', 'see|v.|看见', 'o\'clock|adv.|……点钟',
+      'time|n.|时间', 'get|v.|得到；变得', 'get up|phr.|起床', 'children|n.|孩子们',
+      'breakfast|n.|早餐', 'yummy|adj.|好吃的', 'work|v.|工作', 'how|adv.|怎样',
+      'how many|phr.|多少', 'cow|n.|奶牛', 'egg|n.|蛋', 'back|adv.|回到原处',
+      'home|n.|家', 'bear|n.|熊', 'where|adv.|在哪里', 'room|n.|房间',
+      'living room|n.|客厅', 'yes|adv.|是；是的', 'on|prep.|在……上', 'table|n.|桌子',
+      'under|prep.|在……下面', 'sofa|n.|长沙发', 'need|v.|需要', 'water|n.|水',
+      'bottle|n.|瓶子', 'there|adv.|那里', 'your|pron.|你的', 'behind|prep.|在……后面',
+      'bed|n.|床'
+    ]
+  },
+  {
+    id: 'xx2a', name: '二年级上册', group: 'qihang', grade: '小学二年级', desc: '外研新启航 · Unit 1–5', lines: [
+      'eye|n.|眼睛', 'face|n.|脸', 'mouth|n.|嘴', 'nose|n.|鼻子',
+      'snowman|n.|雪人', 'same|adj.|相同的', 'twin|n.|双胞胎之一', 'big|adj.|大的',
+      'small|adj.|小的', 'people|n.|人们', 'often|adv.|经常', 'us|pron.|我们（宾格）',
+      'wrong|adj.|错的', 'can|v.|能；可以', 'idea|n.|主意', 'long|adj.|长的',
+      'hair|n.|头发', 'short|adj.|短的；矮的', 'different|adj.|不同的', 'now|adv.|现在',
+      'put|v.|放', 'head|n.|头', 'neck|n.|脖子', 'arm|n.|胳膊',
+      'body|n.|身体', 'leg|n.|腿', 'go|v.|去；走', 'zoo|n.|动物园',
+      'tiger|n.|老虎', 'fox|n.|狐狸', 'monkey|n.|猴子', 'eat|v.|吃',
+      'king|n.|国王', 'of|prep.|……的', 'animal|n.|动物', 'show|v.|给……看',
+      'come|v.|来', 'with|prep.|和……一起', 'run|v.|跑', 'deer|n.|鹿',
+      'fly|v.|飞', 'apple|n.|苹果', 'banana|n.|香蕉', 'milk|n.|牛奶',
+      'about|prep.|关于；大约', 'picnic|n.|野餐', 'day|n.|一天', 'bread|n.|面包',
+      'meat|n.|肉', 'food|n.|食物', 'shopping|n.|购物', 'list|n.|清单',
+      'festival|n.|节日', 'best|adj.|最好的', 'wish|v.|祝愿', 'celebrate|v.|庆祝',
+      'wear|v.|穿；戴', 'clothes|n.|衣服', 'mean|v.|意思是', 'luck|n.|运气',
+      'these|pron.|这些', 'lantern|n.|灯笼', 'they|pron.|他们', 'beautiful|adj.|美丽的',
+      'also|adv.|也', '=paper-cut|n.|剪纸', 'wow|int.|哇', 'some|adj.|一些',
+      'candy|n.|糖果', 'lucky|adj.|幸运的', 'new|adj.|新的', 'year|n.|年',
+      'interesting|adj.|有趣的'
+    ]
+  },
+  {
+    id: 'xx2b', name: '二年级下册', group: 'qihang', grade: '小学二年级', desc: '外研新启航 · Unit 1–5', lines: [
+      'sing|v.|唱；唱歌', 'dance|v.|跳舞', 'swim|v.|游泳', 'super|adj.|超级的',
+      'robot|n.|机器人', 'football|n.|足球', 'watch|v.|看；观看', 'very|adv.|很；非常',
+      'well|adv.|好；熟练地', 'draw|v.|画', 'spring|n.|春天', 'warm|adj.|温暖的',
+      'summer|n.|夏天', 'hot|adj.|热的', 'autumn|n.|秋天', 'cool|adj.|凉爽的',
+      'winter|n.|冬天', 'cold|adj.|寒冷的', 'season|n.|季节', 'seed|n.|种子',
+      'Chinese|adj.|中国的', 'make|v.|制作', 'old|adj.|旧的；年老的', 'dress|n.|连衣裙',
+      'give|v.|给', 'coat|n.|外套', 'skirt|n.|裙子', 'shirt|n.|衬衫',
+      '=T-shirt|n.|T恤衫', 'shorts|n.|短裤', 'trousers|n.|长裤', 'think|v.|思考；认为',
+      'PE|n.|体育', 'easy|adj.|容易的', 'music|n.|音乐', 'maths|n.|数学',
+      'art|n.|美术；艺术', 'really|adv.|确实；非常', 'hard|adj.|困难的', 'try|v.|尝试',
+      'timetable|n.|课程表', 'help|v.|帮助', 'but|conj.|但是', 'Monday|n.|星期一',
+      'Tuesday|n.|星期二', 'Wednesday|n.|星期三', 'Thursday|n.|星期四', 'Friday|n.|星期五',
+      'learn|v.|学习', 'Saturday|n.|星期六', 'Sunday|n.|星期日', 'rain|v.|下雨',
+      'outside|adv.|在外面', 'week|n.|星期；周', 'wait|v.|等待'
+    ]
+  },
+  {
+    id: 'winter', group: 'extra', name: '冰雪冬日', desc: '冬天、冰雪与极地动物', lines: [
       'snow|n.|雪', 'ice|n.|冰', 'cold|adj.|寒冷的', 'win-ter|n.|冬天', 'pen-guin|n.|企鹅', 'seal|n.|海豹',
       'ig-loo|n.|冰屋', 'ice-berg|n.|冰山', 'scarf|n.|围巾', 'glove|n.|手套', 'freeze|v.|结冰', 'snow-man|n.|雪人',
       'sled|n.|雪橇', 'skate|v.|滑冰', 'slide|v.|滑行', 'fish|n.|鱼', 'o-cean|n.|海洋', 'po-lar|adj.|极地的',
@@ -707,7 +801,7 @@ var BANKS = [
     ]
   },
   {
-    id: 'primary', name: '小学核心', desc: '小学高频词：动物、食物、家庭、学校', lines: [
+    id: 'primary', group: 'extra', name: '小学核心', desc: '小学高频词：动物、食物、家庭、学校', lines: [
       'ap-ple|n.|苹果', 'ba-na-na|n.|香蕉', 'or-ange|n.|橙子', 'ti-ger|n.|老虎', 'rab-bit|n.|兔子', 'mon-key|n.|猴子',
       'pan-da|n.|熊猫', 'el-e-phant|n.|大象', 'teach-er|n.|老师', 'stu-dent|n.|学生', 'pen-cil|n.|铅笔',
       'rul-er|n.|尺子', 'win-dow|n.|窗户', 'fam-i-ly|n.|家庭', 'moth-er|n.|妈妈', 'fa-ther|n.|爸爸',
@@ -723,7 +817,7 @@ var BANKS = [
     ]
   },
   {
-    id: 'junior', name: '初中核心', desc: '初中重点词汇，含拼写易错词', lines: [
+    id: 'junior', group: 'extra', name: '初中核心', desc: '初中重点词汇，含拼写易错词', lines: [
       'pi-o-neer|n.|先驱', 'en-gi-neer|n.|工程师', 'i-mag-i-na-tive|adj.|有想象力的', 'cu-ri-os-i-ty|n.|好奇心',
       'at-tract|v.|吸引', 'kil-o-gram|n.|千克', 'e-lec-tric|adj.|用电的', 'e-lec-tron-ic|adj.|电子的',
       'a-chieve|v.|实现', 'a-bil-i-ty|n.|能力', 'chal-lenge|n.|挑战', 'con-fi-dent|adj.|自信的',
@@ -747,8 +841,25 @@ function parseBankLines(lines) {
   var out = [];
   for (var i = 0; i < lines.length; i++) {
     var a = lines[i].split('|');
-    var syl = a[0].split('-');
-    out.push({ en: syl.join(''), syl: syl, pos: a[1] || '', zh: a[2] || '' });
+    var raw = a[0], syl, en = raw;
+    if (raw.charAt(0) === '=') {
+      /* = 开头：整词含真实连字符（如 T-shirt），不自动切音节 */
+      en = raw.slice(1);
+      syl = en.indexOf(' ') > 0 ? en.split(/\s+/) : [en];
+    } else if (raw.indexOf('\u00b7') > 0) {
+      /* · 分隔的手动音节，如 pen·guin */
+      syl = raw.split('\u00b7'); en = syl.join('');
+    } else if (raw.indexOf(' ') > 0) {
+      /* 短语：按空格切块 */
+      syl = raw.split(/\s+/); en = raw;
+    } else if (raw.indexOf('-') > 0) {
+      /* 老词库沿用的 - 音节标记 */
+      syl = raw.split('-'); en = syl.join('');
+    } else {
+      /* 未标注的单词自动切分音节 */
+      syl = syllabify(raw); en = raw;
+    }
+    out.push({ en: en, syl: syl, pos: a[1] || '', zh: a[2] || '' });
   }
   return out;
 }
@@ -1809,7 +1920,7 @@ var AI = (function () {
   var KEY = 'igloo-word-battle-v1';
   var SAVE = Store.get(KEY, null) || {};
   function def(k, v) { if (SAVE[k] === undefined) SAVE[k] = v; }
-  def('bank', 'junior'); def('sound', true); def('char', 'p'); def('prog', {}); def('custom', '');
+  def('bank', 'xx1a'); def('sound', true); def('char', 'p'); def('prog', {}); def('custom', '');
   def('opp', 'friend'); def('dur', 180); def('mode', 'all');
   function save() { Store.set(KEY, SAVE); }
   def('ai', { base: '', key: '', model: '', vmodel: '' });
@@ -1821,7 +1932,7 @@ var AI = (function () {
   SND.setOn(SAVE.sound);
 
   /* ---------- 词库 ---------- */
-  var BANK_OBJS = BANKS.map(function (b) { return { id: b.id, name: b.name, desc: b.desc, words: parseBankLines(b.lines) }; });
+  var BANK_OBJS = BANKS.map(function (b) { return { id: b.id, name: b.name, desc: b.desc, group: b.group, grade: b.grade, words: parseBankLines(b.lines) }; });
   function customBank() {
     var ws = parseCustom(SAVE.custom);
     return { id: 'custom', name: '我的词表', desc: '自己粘贴的单词', words: ws };
@@ -1832,7 +1943,7 @@ var AI = (function () {
     if (SAVE.bank === 'custom') { var c = customBank(); if (c.words.length >= 8) return c; }
     var all = allBanks();
     for (var i = 0; i < all.length; i++) if (all[i].id === SAVE.bank) return all[i];
-    return BANK_OBJS[2];
+    return BANK_OBJS[0];
   }
   function gradeOf(bank) { return bank.grade || (bank.id === 'junior' ? '初中' : (bank.id === 'primary' || bank.id === 'winter') ? '小学' : '中小学'); }
 
@@ -3331,14 +3442,24 @@ var AI = (function () {
   function banksModal(from) {
     var h = '<h3>选择词库</h3>';
     h += '<button class="ai-cta" data-act="aiBank"><svg class="ic"><use href="#i-spark"/></svg><span><b>AI 出词库</b><small>拍课本、输入教材单元或粘贴课文，一键生成能直接开战的词库</small></span></button>';
-    h += '<div class="banks">';
-    allBanks().forEach(function (b) {
-      h += '<div class="bank-wrap"><button class="bank' + (SAVE.bank === b.id ? ' on' : '') + '" data-act="pickBank" data-id="' + b.id + '" data-from="' + (from || '') + '"><b>' + (b.ai ? '<span class="ai-badge">AI</span>' : '') + esc(b.name) + '</b><span>' +
+    function bankCard(b) {
+      return '<div class="bank-wrap"><button class="bank' + (SAVE.bank === b.id ? ' on' : '') + '" data-act="pickBank" data-id="' + b.id + '" data-from="' + (from || '') + '"><b>' + (b.ai ? '<span class="ai-badge">AI</span>' : '') + esc(b.name) + '</b><span>' +
         b.words.slice(0, 4).map(function (w) { return esc(w.en); }).join(' · ') + '…</span><em style="font-style:normal;font-size:14px">' + esc(b.desc) + '</em><span class="cnt">' + b.words.length + ' 词</span></button>' +
         (b.ai ? '<button class="del" data-act="delBank" data-id="' + b.id + '" data-from="' + (from || '') + '">删除</button>' : '') + '</div>';
-    });
+    }
+    function bankSection(title, list, note) {
+      if (!list.length) return '';
+      return '<div class="bgt">' + title + '</div><div class="banks">' + list.map(bankCard).join('') + '</div>' +
+        (note ? '<div class="hintline">' + note + '</div>' : '');
+    }
+    var all = allBanks();
+    var books = all.filter(function (b) { return b.group === 'qihang'; });
+    var extra = all.filter(function (b) { return b.group !== 'qihang'; });
+    h += bankSection('教材同步 · 外研社《新启航》（四川版 · 一年级起点）', books,
+      '三～六年级：这本教材目前只出版到二年级，等正式发行后补上。');
+    h += bankSection('拓展词库', extra, '');
     var cb = customBank();
-    h += '</div><div class="custom"><label for="customTxt" style="font-size:20px">我的词表' + (SAVE.bank === 'custom' && cb.words.length >= 8 ? '（使用中）' : '') + '</label>' +
+    h += '<div class="custom"><label for="customTxt" style="font-size:20px">我的词表' + (SAVE.bank === 'custom' && cb.words.length >= 8 ? '（使用中）' : '') + '</label>' +
       '<div class="hintline">每行一个：单词 词性(可省) 中文。想手动分音节就用 - 连起来，比如 pi-o-neer n. 先驱。至少 8 个词。</div>' +
       '<textarea id="customTxt" spellcheck="false" placeholder="pi-o-neer n. 先驱&#10;engineer n. 工程师&#10;curiosity n. 好奇心&#10;shake hands with 与某人握手">' + esc(SAVE.custom) + '</textarea>' +
       '<div class="hintline" id="customMsg">' + (cb.words.length ? '已识别 ' + cb.words.length + ' 个单词' : '') + '</div>' +
